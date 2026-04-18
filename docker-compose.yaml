@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: 'postgres:16-alpine'
+    container_name: reghub-db-local
+    environment:
+      - 'POSTGRES_DB=devdb'
+      - 'POSTGRES_PASSWORD=password'
+      - 'POSTGRES_USER=user'
+    ports:
+      - '5432:5432'
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U user -d devdb" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: eren_jaeger
+    ports:
+      - '16686:16686'
+      - '4317:4317'
+      - '4318:4318'
+    environment:
+      - 'COLLECTOR_OTLP_ENABLED=true'

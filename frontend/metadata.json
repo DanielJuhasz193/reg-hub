@@ -1,0 +1,5 @@
+{
+  "name": "RegHub",
+  "description": "Multi-tenant SaaS platform for organizations to manage member registrations with ease.",
+  "requestFramePermissions": []
+}

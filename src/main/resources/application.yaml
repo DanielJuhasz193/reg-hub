@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: reghub
+
+  jpa:
+    open-in-view: false
+
+  flyway:
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    enabled: true
+    log-validators: true
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  security:
+    session-jwt:
+      secret: ${JWT_SECRET:very-long-and-secure-default-secret-for-dev}
+      session-ttl-seconds: ${JWT_SESSION_TTL:900}
+      first-login-ttl-seconds: ${JWT_FIRST_LOGIN_TTL:300}
+      registration-ttl-seconds: ${JWT_REGISTRATION_TTL:90000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    metrics:
+      export:
+        enabled: false
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces
+  endpoints:
+    web:
+      exposure:
+        include: "*"
